@@ -2,10 +2,15 @@ import { Card } from "@/components/ui/card";
 import { Droplets, Ship, Fuel, Truck } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import bunkeringService from "@/assets/bunkering-service.jpg";
 import workplaceTrucks from "@/assets/workplace-trucks.jpg";
 
 const Services = () => {
+  const servicesSection = useScrollAnimation(0.2);
+  const solutionsSection = useScrollAnimation(0.2);
+  const marineSection = useScrollAnimation(0.2);
+
   const services = [
     {
       icon: Droplets,
@@ -35,11 +40,12 @@ const Services = () => {
       
       {/* Header Section */}
       <section 
-        className="relative h-[60vh] flex items-center justify-center mt-20"
+        className="relative h-[60vh] flex items-center justify-center mt-20 overflow-hidden"
         style={{
           backgroundImage: `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(${workplaceTrucks})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
+          backgroundAttachment: 'fixed',
         }}
       >
         <div className="relative z-10 container mx-auto px-4 text-center">
@@ -53,14 +59,21 @@ const Services = () => {
       </section>
 
       {/* Service Cards */}
-      <section className="py-20 bg-background">
+      <section className="py-20 bg-background overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <div 
+            ref={servicesSection.ref}
+            className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto"
+          >
             {services.map((service, index) => (
               <Card 
                 key={index}
-                className="bg-card border-2 border-gold/20 p-8 hover:border-gold transition-all duration-300 hover:shadow-lg hover:shadow-gold/20 hover:-translate-y-2 group animate-fade-in-up"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className={`bg-card border-2 border-gold/20 p-8 hover:border-gold transition-all duration-500 hover:shadow-lg hover:shadow-gold/20 hover:-translate-y-2 hover:scale-105 group cursor-pointer ${
+                  servicesSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+                }`}
+                style={{ 
+                  transitionDelay: servicesSection.isVisible ? `${index * 150}ms` : '0ms'
+                }}
               >
                 <div className="flex flex-col space-y-4">
                   <div className="p-4 bg-gold/10 rounded-full w-fit group-hover:bg-gold/20 transition-colors">
@@ -76,9 +89,14 @@ const Services = () => {
       </section>
 
       {/* Detailed Section 1 */}
-      <section className="py-20 bg-secondary">
+      <section className="py-20 bg-secondary overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+          <div 
+            ref={solutionsSection.ref}
+            className={`grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto transition-all duration-1000 ${
+              solutionsSection.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
+            }`}
+          >
             <div className="space-y-6">
               <h2 className="text-4xl font-bold text-gradient-gold">Comprehensive Fuel Solutions</h2>
               <p className="text-lg text-foreground/90 leading-relaxed">
@@ -88,27 +106,34 @@ const Services = () => {
                 With our extensive distribution network across UAE, we guarantee timely deliveries and maintain the highest quality standards at every stage of the supply chain.
               </p>
             </div>
-            <div className="relative h-96 rounded-lg overflow-hidden shadow-2xl">
+            <div className="relative h-96 rounded-lg overflow-hidden shadow-2xl group">
               <img 
                 src={workplaceTrucks} 
                 alt="Fuel delivery trucks" 
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Detailed Section 2 */}
-      <section className="py-20 bg-background">
+      <section className="py-20 bg-background overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-            <div className="relative h-96 rounded-lg overflow-hidden shadow-2xl order-2 md:order-1">
+          <div 
+            ref={marineSection.ref}
+            className={`grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto transition-all duration-1000 ${
+              marineSection.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
+            }`}
+          >
+            <div className="relative h-96 rounded-lg overflow-hidden shadow-2xl order-2 md:order-1 group">
               <img 
                 src={bunkeringService} 
                 alt="Bunkering operations" 
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
             <div className="space-y-6 order-1 md:order-2">
               <h2 className="text-4xl font-bold text-gradient-gold">Marine Fuel Services</h2>

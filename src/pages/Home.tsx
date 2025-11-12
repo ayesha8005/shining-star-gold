@@ -4,12 +4,19 @@ import { Link } from "react-router-dom";
 import { Users, HeadphonesIcon, Clock, Shield, ChevronRight } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { useScrollAnimation, useParallax } from "@/hooks/useScrollAnimation";
 import heroBackground from "@/assets/hero-background.jpg";
 import teamWorkplace from "@/assets/team-workplace.jpg";
 import dieselProduct from "@/assets/diesel-product.jpg";
 import workplaceTrucks from "@/assets/workplace-trucks.jpg";
 
 const Home = () => {
+  const parallaxOffset = useParallax(0.5);
+  const aboutSection = useScrollAnimation(0.2);
+  const highlightsSection = useScrollAnimation(0.2);
+  const productsSection = useScrollAnimation(0.2);
+  const facilitiesSection = useScrollAnimation(0.2);
+
   const highlights = [
     {
       icon: Users,
@@ -39,14 +46,19 @@ const Home = () => {
       
       {/* Hero Section */}
       <section 
-        className="relative h-screen flex items-center justify-center"
+        className="relative h-screen flex items-center justify-center overflow-hidden"
         style={{
           backgroundImage: `url(${heroBackground})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
+          backgroundAttachment: 'fixed',
         }}
       >
         <div className="absolute inset-0 bg-black/70" />
+        <div 
+          className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/50"
+          style={{ transform: `translateY(${parallaxOffset * 0.3}px)` }}
+        />
         <div className="relative z-10 container mx-auto px-4 text-center">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in-up">
             <span className="text-gradient-gold">Diesel Trading Company</span>
@@ -76,9 +88,14 @@ const Home = () => {
       </section>
 
       {/* About Preview Section */}
-      <section id="about-preview" className="py-20 bg-secondary">
+      <section id="about-preview" className="py-20 bg-secondary overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div 
+            ref={aboutSection.ref}
+            className={`grid md:grid-cols-2 gap-12 items-center transition-all duration-1000 ${
+              aboutSection.isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
+            }`}
+          >
             <div className="space-y-6">
               <h2 className="text-4xl font-bold text-gradient-gold">Who We Are</h2>
               <p className="text-lg text-foreground/90 leading-relaxed">
@@ -93,26 +110,39 @@ const Home = () => {
                 </Button>
               </Link>
             </div>
-            <div className="relative h-96 rounded-lg overflow-hidden shadow-2xl">
+            <div className="relative h-96 rounded-lg overflow-hidden shadow-2xl group">
               <img 
                 src={teamWorkplace} 
                 alt="Professional team at work" 
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Experience Highlights */}
-      <section className="py-20 bg-background">
+      <section className="py-20 bg-background overflow-hidden">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center text-gradient-gold mb-16">Why Choose Us</h2>
+          <h2 
+            ref={highlightsSection.ref}
+            className={`text-4xl font-bold text-center text-gradient-gold mb-16 transition-all duration-1000 ${
+              highlightsSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            }`}
+          >
+            Why Choose Us
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {highlights.map((highlight, index) => (
               <Card 
                 key={index}
-                className="bg-card border-gold/20 p-8 hover:border-gold transition-all duration-300 hover:shadow-lg hover:shadow-gold/20 hover:-translate-y-2 group"
+                className={`bg-card border-gold/20 p-8 hover:border-gold transition-all duration-500 hover:shadow-lg hover:shadow-gold/20 hover:-translate-y-2 group ${
+                  highlightsSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+                }`}
+                style={{ 
+                  transitionDelay: highlightsSection.isVisible ? `${index * 150}ms` : '0ms'
+                }}
               >
                 <div className="flex flex-col items-center text-center space-y-4">
                   <div className="p-4 bg-gold/10 rounded-full group-hover:bg-gold/20 transition-colors">
@@ -128,16 +158,25 @@ const Home = () => {
       </section>
 
       {/* Products Preview */}
-      <section className="py-20 bg-secondary">
+      <section className="py-20 bg-secondary overflow-hidden">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center text-gradient-gold mb-16">Our Products</h2>
-          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <Card className="bg-card border-gold/20 overflow-hidden hover:border-gold transition-all duration-300 group">
+          <h2 
+            ref={productsSection.ref}
+            className={`text-4xl font-bold text-center text-gradient-gold mb-16 transition-all duration-1000 ${
+              productsSection.isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            }`}
+          >
+            Our Products
+          </h2>
+          <div className={`grid md:grid-cols-2 gap-8 max-w-5xl mx-auto transition-all duration-1000 ${
+            productsSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}>
+            <Card className="bg-card border-gold/20 overflow-hidden hover:border-gold transition-all duration-500 group cursor-pointer">
               <div className="relative h-64 overflow-hidden">
                 <img 
                   src={dieselProduct} 
                   alt="EN590 Diesel" 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-700 group-hover:rotate-2"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
@@ -152,12 +191,12 @@ const Home = () => {
               </div>
             </Card>
             
-            <Card className="bg-card border-gold/20 overflow-hidden hover:border-gold transition-all duration-300 group">
+            <Card className="bg-card border-gold/20 overflow-hidden hover:border-gold transition-all duration-500 group cursor-pointer">
               <div className="relative h-64 overflow-hidden">
                 <img 
                   src={dieselProduct} 
                   alt="D2 Diesel" 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-700 group-hover:rotate-2"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
@@ -176,33 +215,57 @@ const Home = () => {
       </section>
 
       {/* Workplace Gallery */}
-      <section className="py-20 bg-background">
+      <section className="py-20 bg-background overflow-hidden">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center text-gradient-gold mb-16">Our Facilities</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="relative h-72 rounded-lg overflow-hidden group">
+          <h2 
+            ref={facilitiesSection.ref}
+            className={`text-4xl font-bold text-center text-gradient-gold mb-16 transition-all duration-1000 ${
+              facilitiesSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            }`}
+          >
+            Our Facilities
+          </h2>
+          <div className={`grid md:grid-cols-3 gap-6 transition-all duration-1000 ${
+            facilitiesSection.isVisible ? 'opacity-100' : 'opacity-0'
+          }`}>
+            <div className="relative h-72 rounded-lg overflow-hidden group cursor-pointer">
               <img 
                 src={workplaceTrucks} 
                 alt="Fleet" 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors" />
+              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500" />
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="bg-gold/90 px-6 py-3 rounded-lg transform -translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <p className="text-black font-bold">Fleet</p>
+                </div>
+              </div>
             </div>
-            <div className="relative h-72 rounded-lg overflow-hidden group">
+            <div className="relative h-72 rounded-lg overflow-hidden group cursor-pointer">
               <img 
                 src={heroBackground} 
                 alt="Terminal" 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors" />
+              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500" />
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="bg-gold/90 px-6 py-3 rounded-lg transform -translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <p className="text-black font-bold">Terminal</p>
+                </div>
+              </div>
             </div>
-            <div className="relative h-72 rounded-lg overflow-hidden group">
+            <div className="relative h-72 rounded-lg overflow-hidden group cursor-pointer">
               <img 
                 src={teamWorkplace} 
                 alt="Team" 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors" />
+              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500" />
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="bg-gold/90 px-6 py-3 rounded-lg transform -translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                  <p className="text-black font-bold">Team</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -4,11 +4,16 @@ import { Link } from "react-router-dom";
 import { CheckCircle2 } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import dieselProduct from "@/assets/diesel-product.jpg";
 import refineryBackground from "@/assets/refinery-sunset.jpg";
 import workplaceTrucks from "@/assets/workplace-trucks.jpg";
 
 const Products = () => {
+  const productsSection = useScrollAnimation(0.2);
+  const infoSection = useScrollAnimation(0.2);
+  const infrastructureSection = useScrollAnimation(0.2);
+
   const productFeatures = [
     "Meets international quality standards",
     "Consistent specifications",
@@ -35,16 +40,22 @@ const Products = () => {
       </section>
 
       {/* Product Cards */}
-      <section className="py-20 bg-background">
+      <section className="py-20 bg-background overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+          <div 
+            ref={productsSection.ref}
+            className="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto"
+          >
             {/* EN590 Diesel */}
-            <Card className="bg-card border-2 border-gold/20 overflow-hidden hover:border-gold transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 group">
+            <Card className={`bg-card border-2 border-gold/20 overflow-hidden hover:border-gold transition-all duration-700 hover:shadow-2xl hover:shadow-gold/20 hover:scale-105 group ${
+              productsSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            }`}
+            style={{ transitionDelay: productsSection.isVisible ? '200ms' : '0ms' }}>
               <div className="relative h-80 overflow-hidden">
                 <img 
                   src={dieselProduct} 
                   alt="EN590 Diesel" 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-125 group-hover:rotate-2 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-8">
@@ -83,12 +94,15 @@ const Products = () => {
             </Card>
 
             {/* D2 Diesel */}
-            <Card className="bg-card border-2 border-gold/20 overflow-hidden hover:border-gold transition-all duration-300 hover:shadow-2xl hover:shadow-gold/20 group">
+            <Card className={`bg-card border-2 border-gold/20 overflow-hidden hover:border-gold transition-all duration-700 hover:shadow-2xl hover:shadow-gold/20 hover:scale-105 group ${
+              productsSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            }`}
+            style={{ transitionDelay: productsSection.isVisible ? '400ms' : '0ms' }}>
               <div className="relative h-80 overflow-hidden">
                 <img 
                   src={dieselProduct} 
                   alt="D2 Diesel" 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-125 group-hover:rotate-2 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-8">
@@ -130,9 +144,14 @@ const Products = () => {
       </section>
 
       {/* Product Info Section */}
-      <section className="py-20 bg-secondary">
+      <section className="py-20 bg-secondary overflow-hidden">
         <div className="container mx-auto px-4">
-          <Card className="max-w-4xl mx-auto bg-card border-gold/20 p-10">
+          <Card 
+            ref={infoSection.ref}
+            className={`max-w-4xl mx-auto bg-card border-gold/20 p-10 transition-all duration-1000 ${
+              infoSection.isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            }`}
+          >
             <h2 className="text-3xl font-bold text-gradient-gold mb-8 text-center">Why Choose Our Products?</h2>
             <p className="text-lg text-foreground/90 leading-relaxed text-center mb-10">
               Our services are based on competitiveness in quality, cost-effectiveness, and timely delivery complying with all safety and quality measures set by authorities.
@@ -150,16 +169,28 @@ const Products = () => {
       </section>
 
       {/* Workplace Section with Carousel Effect */}
-      <section className="py-20 bg-background">
+      <section className="py-20 bg-background overflow-hidden">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center text-gradient-gold mb-16">Our Infrastructure</h2>
-          <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            <Card className="overflow-hidden border-gold/20 hover:border-gold transition-all duration-300 group">
+          <h2 
+            ref={infrastructureSection.ref}
+            className={`text-4xl font-bold text-center text-gradient-gold mb-16 transition-all duration-1000 ${
+              infrastructureSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            }`}
+          >
+            Our Infrastructure
+          </h2>
+          <div className={`grid md:grid-cols-3 gap-6 max-w-6xl mx-auto transition-all duration-1000 ${
+            infrastructureSection.isVisible ? 'opacity-100' : 'opacity-0'
+          }`}>
+            <Card className={`overflow-hidden border-gold/20 hover:border-gold transition-all duration-700 hover:scale-105 group cursor-pointer ${
+              infrastructureSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            }`}
+            style={{ transitionDelay: infrastructureSection.isVisible ? '200ms' : '0ms' }}>
               <div className="relative h-72 overflow-hidden">
                 <img 
                   src={workplaceTrucks} 
                   alt="Storage Facilities" 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
@@ -169,12 +200,15 @@ const Products = () => {
               </div>
             </Card>
 
-            <Card className="overflow-hidden border-gold/20 hover:border-gold transition-all duration-300 group">
+            <Card className={`overflow-hidden border-gold/20 hover:border-gold transition-all duration-700 hover:scale-105 group cursor-pointer ${
+              infrastructureSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            }`}
+            style={{ transitionDelay: infrastructureSection.isVisible ? '400ms' : '0ms' }}>
               <div className="relative h-72 overflow-hidden">
                 <img 
                   src={refineryBackground} 
                   alt="Refinery" 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
@@ -184,12 +218,15 @@ const Products = () => {
               </div>
             </Card>
 
-            <Card className="overflow-hidden border-gold/20 hover:border-gold transition-all duration-300 group">
+            <Card className={`overflow-hidden border-gold/20 hover:border-gold transition-all duration-700 hover:scale-105 group cursor-pointer ${
+              infrastructureSection.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            }`}
+            style={{ transitionDelay: infrastructureSection.isVisible ? '600ms' : '0ms' }}>
               <div className="relative h-72 overflow-hidden">
                 <img 
                   src={dieselProduct} 
                   alt="Quality Control" 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-125 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
