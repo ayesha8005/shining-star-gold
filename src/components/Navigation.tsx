@@ -18,14 +18,25 @@ const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <NavLink to="/" className="flex flex-col">
-            <span className="text-2xl font-bold text-gradient-gold">
-              SHINING STAR
-            </span>
-            <span className="text-xs text-muted-foreground tracking-widest">
-              DIESEL TRADING
-            </span>
-          </NavLink>
+          {/* Logo Section */}
+      <NavLink to="/" className="flex items-center gap-3 group">
+        {/* Logo Image */}
+        <img
+          src="/public/shining logo.png" // <-- replace with your actual logo path (e.g. /assets/logo.png)
+          alt="Shining Star Logo"
+          className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-110"
+        />
+
+        {/* Company Name */}
+        <div className="flex flex-col leading-tight">
+          <span className="text-2xl font-extrabold text-gold tracking-wide">
+            SHINING STAR
+          </span>
+          <span className="text-xs text-white/70 tracking-[0.2em] uppercase">
+            Diesel Trading
+          </span>
+        </div>
+      </NavLink>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
