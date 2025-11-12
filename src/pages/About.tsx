@@ -1,0 +1,176 @@
+import { Card } from "@/components/ui/card";
+import { Users, Award, Shield, Globe } from "lucide-react";
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import refineryBackground from "@/assets/refinery-sunset.jpg";
+import workplaceTrucks from "@/assets/workplace-trucks.jpg";
+
+const About = () => {
+  const values = [
+    {
+      icon: Users,
+      title: "Professional Team",
+      description: "Experienced professionals dedicated to excellence in every aspect of petroleum trading"
+    },
+    {
+      icon: Award,
+      title: "Quality Assurance",
+      description: "Committed to delivering the highest quality petroleum products that meet international standards"
+    },
+    {
+      icon: Shield,
+      title: "High Integrity",
+      description: "Building trust through transparent operations and ethical business practices"
+    },
+    {
+      icon: Globe,
+      title: "Global Reach",
+      description: "Comprehensive coverage across UAE with international quality standards"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navigation />
+      
+      {/* Hero Section */}
+      <section 
+        className="relative h-[60vh] flex items-center justify-center mt-20"
+        style={{
+          backgroundImage: `linear-gradient(135deg, rgba(0,0,0,0.8), rgba(212,175,55,0.3)), url(${refineryBackground})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="relative z-10 container mx-auto px-4 text-center">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gradient-gold animate-fade-in-up">
+            About Us
+          </h1>
+          <p className="text-xl text-foreground/90 max-w-3xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+            We service and supply all petroleum products including bunker fuels, lubricants, and related products all across the UAE.
+          </p>
+        </div>
+      </section>
+
+      {/* Mission & Values */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl font-bold text-center text-gradient-gold mb-16">Our Core Values</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {values.map((value, index) => (
+              <Card 
+                key={index}
+                className="bg-card border-gold/20 p-8 hover:border-gold transition-all duration-300 hover:shadow-lg hover:shadow-gold/20 hover:-translate-y-2 group text-center"
+              >
+                <div className="flex flex-col items-center space-y-4">
+                  <div className="p-4 bg-gold/10 rounded-full group-hover:bg-gold/20 transition-colors">
+                    <value.icon className="text-gold" size={36} />
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground">{value.title}</h3>
+                  <p className="text-muted-foreground text-sm">{value.description}</p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Workplace Banner */}
+      <section className="relative h-96">
+        <img 
+          src={workplaceTrucks} 
+          alt="Workplace" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/50" />
+      </section>
+
+      {/* Company Description */}
+      <section className="py-20 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto space-y-8">
+            <h2 className="text-4xl font-bold text-gradient-gold text-center mb-12">Our Commitment</h2>
+            
+            <Card className="bg-card border-gold/20 p-8">
+              <p className="text-lg text-foreground/90 leading-relaxed">
+                Shining Star's dedicated team always seeks the optimum solution for every client, taking all aspects into consideration. We understand that each customer has unique needs and requirements, and we pride ourselves on our ability to deliver customized solutions that exceed expectations.
+              </p>
+            </Card>
+
+            <Card className="bg-card border-gold/20 p-8">
+              <p className="text-lg text-foreground/90 leading-relaxed">
+                Our experience in the petroleum industry spans years of dedicated service, building strong relationships with clients across the UAE. We combine industry knowledge with modern logistics to ensure efficient and reliable delivery of petroleum products.
+              </p>
+            </Card>
+
+            <Card className="bg-card border-gold/20 p-8">
+              <p className="text-lg text-foreground/90 leading-relaxed">
+                We take pride in our state-of-the-art facilities and modern fleet, which enable us to maintain the highest standards of quality and safety. Our team undergoes regular training to stay updated with industry best practices and safety protocols.
+              </p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Quote Section */}
+      <section className="py-20 bg-gradient-to-r from-gold-dark via-gold to-gold-light">
+        <div className="container mx-auto px-4">
+          <blockquote className="max-w-4xl mx-auto text-center">
+            <p className="text-3xl md:text-4xl font-bold italic text-black mb-6">
+              "We will give you the best — every deal and physical supply is handled with satisfaction in mind."
+            </p>
+            <footer className="text-black/80 text-lg">
+              — Shining Star Diesel Trading Team
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      {/* Additional Info */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
+            <div className="space-y-6">
+              <h2 className="text-4xl font-bold text-gradient-gold">Why Partner With Us?</h2>
+              <ul className="space-y-4 text-foreground/90">
+                <li className="flex items-start space-x-3">
+                  <span className="text-gold text-2xl">•</span>
+                  <span className="text-lg">Comprehensive petroleum solutions tailored to your needs</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <span className="text-gold text-2xl">•</span>
+                  <span className="text-lg">24/7 customer support and emergency response</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <span className="text-gold text-2xl">•</span>
+                  <span className="text-lg">Competitive pricing without compromising quality</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <span className="text-gold text-2xl">•</span>
+                  <span className="text-lg">Proven track record of on-time deliveries</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <span className="text-gold text-2xl">•</span>
+                  <span className="text-lg">Compliance with all UAE safety and quality regulations</span>
+                </li>
+              </ul>
+            </div>
+            <Card className="bg-card border-gold/20 p-8">
+              <h3 className="text-2xl font-bold text-gold mb-6">Our Promise</h3>
+              <p className="text-foreground/90 leading-relaxed mb-6">
+                At Shining Star Diesel Trading, we don't just supply petroleum products — we build lasting partnerships based on trust, reliability, and mutual success.
+              </p>
+              <p className="text-foreground/80 leading-relaxed">
+                Every transaction is an opportunity to demonstrate our commitment to excellence and customer satisfaction. We stand behind our products and services with unwavering dedication.
+              </p>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default About;
