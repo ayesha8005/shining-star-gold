@@ -42,7 +42,7 @@ const Services = () => {
       <section 
         className="relative h-[60vh] flex items-center justify-center mt-20 overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(${workplaceTrucks})`,
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.7), rgba(0, 0, 0, 0.7)), url(${workplaceTrucks})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed',

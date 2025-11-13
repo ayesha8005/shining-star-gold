@@ -104,6 +104,7 @@ const Home = () => {
               <p className="text-foreground/80">
                 Our dedicated team always seeks the optimum solution for every client, taking all aspects into consideration to ensure complete satisfaction.
               </p>
+              <br></br>
               <Link to="/about">
                 <Button className="bg-gradient-to-r from-gold-dark to-gold-light hover:opacity-90 text-black font-semibold">
                   Discover More <ChevronRight className="ml-2" size={18} />

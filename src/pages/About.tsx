@@ -42,7 +42,7 @@ const About = () => {
       <section 
         className="relative h-[60vh] flex items-center justify-center mt-20 overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(135deg, rgba(0,0,0,0.8), rgba(212,175,55,0.3)), url(${refineryBackground})`,
+          backgroundImage: `linear-gradient(135deg, rgba(0,0,0,0.8), rgba(60, 49, 14, 0.64)), url(${refineryBackground})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundAttachment: 'fixed',

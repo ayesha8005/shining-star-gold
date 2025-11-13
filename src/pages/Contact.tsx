@@ -228,7 +228,7 @@ const Contact = () => {
           <Card className="border-2 border-gold/20 overflow-hidden max-w-6xl mx-auto">
             <div className="h-96">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28853.72024892563!2d55.476826!3d25.391891!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f59dc801a74ab%3A0x16a8f20d05fe39a5!2sAjman%20Industrial%202%20-%20Ajman%20-%20United%20Arab%20Emirates!5e0!3m2!1sen!2s!4v1234567890"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3604.829967656392!2d55.48582837538771!3d25.37701447759562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f595492241641%3A0x7a5ae3822ed988c6!2sShining%20Star%20Diesel%20Trading!5e0!3m2!1sen!2sae!4v1763034674723!5m2!1sen!2sae"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
